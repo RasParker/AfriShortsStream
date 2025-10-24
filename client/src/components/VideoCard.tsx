@@ -3,6 +3,7 @@ import { type Drama } from "@shared/schema";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { formatNumber } from "@/lib/utils";
+import { useLocation } from "wouter";
 
 interface VideoCardProps {
   drama: Drama;
@@ -13,11 +14,19 @@ interface VideoCardProps {
 
 export default function VideoCard({ drama, onLike, onShare, isLiked }: VideoCardProps) {
   const [isMuted, setIsMuted] = useState(true);
+  const [, setLocation] = useLocation();
+
+  const handleCardClick = () => {
+    setLocation(`/watch/${drama.id}`);
+  };
 
   return (
     <div className="relative h-full w-full snap-start snap-always bg-black">
       {/* Video Thumbnail - in a real app, this would be a video element */}
-      <div className="absolute inset-0">
+      <div 
+        className="absolute inset-0 cursor-pointer" 
+        onClick={handleCardClick}
+      >
         <img
           src={drama.thumbnail}
           alt={drama.title}
@@ -64,10 +73,13 @@ export default function VideoCard({ drama, onLike, onShare, isLiked }: VideoCard
       </div>
 
       {/* Engagement buttons - right side */}
-      <div className="absolute right-3 bottom-24 flex flex-col items-center gap-6">
+      <div className="absolute right-3 bottom-24 flex flex-col items-center gap-6 z-10">
         {/* Like button */}
         <button
-          onClick={onLike}
+          onClick={(e) => {
+            e.stopPropagation();
+            onLike();
+          }}
           data-testid={`button-like-${drama.id}`}
           className="flex flex-col items-center gap-1 group"
         >
@@ -99,7 +111,10 @@ export default function VideoCard({ drama, onLike, onShare, isLiked }: VideoCard
 
         {/* Share button */}
         <button
-          onClick={onShare}
+          onClick={(e) => {
+            e.stopPropagation();
+            onShare();
+          }}
           data-testid={`button-share-${drama.id}`}
           className="flex flex-col items-center gap-1 group"
         >
@@ -110,7 +125,10 @@ export default function VideoCard({ drama, onLike, onShare, isLiked }: VideoCard
 
         {/* Mute toggle */}
         <button
-          onClick={() => setIsMuted(!isMuted)}
+          onClick={(e) => {
+            e.stopPropagation();
+            setIsMuted(!isMuted);
+          }}
           data-testid={`button-mute-${drama.id}`}
           className="mt-2"
         >
