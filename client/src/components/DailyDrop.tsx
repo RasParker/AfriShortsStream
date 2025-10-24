@@ -29,8 +29,8 @@ export default function DailyDrop({ dramas }: DailyDropProps) {
       </div>
 
       {/* Horizontal scrollable carousel */}
-      <div className="overflow-x-auto scrollbar-hide -mx-4 px-4">
-        <div className="flex gap-4 snap-x snap-mandatory">
+      <div className="overflow-x-auto overflow-y-visible scrollbar-hide -mx-4 px-4">
+        <div className="flex gap-4 snap-x snap-mandatory py-2">
           {newDramas.map((drama) => (
             <div
               key={drama.id}
