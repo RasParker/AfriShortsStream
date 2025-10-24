@@ -1,0 +1,105 @@
+You are building the MVP for a Ghanaian micro drama streaming web app called **AfriShorts**.
+
+🎯 **Goal:**
+Create a responsive, modern, mobile-first web app where users can watch short AI-generated micro dramas (90–120 seconds), browse by genre, and share easily.
+
+---
+
+### ⚙️ **Tech Stack**
+- Framework: React (Next.js or Vite React)
+- Styling: TailwindCSS (cinematic dark theme)
+- Video Hosting: Temporary local assets folder (`/videos`) for demo
+- Backend: None for now (use mock data for dramas)
+- AI placeholders: Add comments where AI integrations will go later (e.g., story generation, recommendations)
+
+---
+
+### 🧩 **Core MVP Features**
+
+#### 1. **Home Feed (Main Page)**
+- Display a vertically scrollable feed of short videos (2–3 sample micro dramas)
+- Auto-play on scroll with mute/unmute toggle
+- Each card shows:
+  - Thumbnail
+  - Title
+  - Genre tag (Comedy, Love, Hustle, Spiritual, etc.)
+  - “❤️ Like”, “💬 Comment”, and “↗️ Share” buttons
+- Implement a bottom tab navigation bar with icons:
+  - Home 🏠
+  - Discover 🔍
+  - Library 🎞️
+  - Profile 👤
+
+#### 2. **Genre Tabs**
+- Top horizontal scrollable bar with genres:
+  - All | Love 💕 | Comedy 😂 | Hustle 💼 | Spiritual 🔮 | Campus 🎓 | Village 🌾
+- Clicking a tab filters the feed.
+
+#### 3. **Share Feature**
+- Each video card should include a “Share” button that triggers a modal with share options:
+  - Copy Link
+  - Share to WhatsApp
+  - Share to TikTok
+  - Share to Instagram
+  (Use `navigator.share()` API if available.)
+
+#### 4. **Video Player Page**
+- When a video is tapped, open a full-screen view:
+  - Auto-play video
+  - Display title, description, and “Next Episode” button
+  - Show engagement buttons: Like, Comment, Share
+  - Add a “Recommended Next Drama” section with related content
+
+#### 5. **Discover Page**
+- Grid layout of trending dramas (mock data)
+- “Top in Ghana” section with small thumbnails
+- Search bar at top (non-functional placeholder for now)
+
+#### 6. **Profile Page**
+- Display mock user profile:
+  - Avatar
+  - Watch history (list of previously played dramas)
+  - “My Likes”
+  - Placeholder for “Creator Mode” (coming soon)
+
+---
+
+### 🎨 **Design Style**
+- Dark cinematic background (#0B0B0B)
+- Accent colors: Gold (#F5C518) and Red (#E50914)
+- Rounded corners (2xl)
+- Smooth transitions (Framer Motion)
+- Elegant typography (Inter or Poppins)
+- Full mobile responsiveness
+
+---
+
+### ⚡ **Future Integration Placeholders**
+Add commented placeholders in code for:
+- AI Story Generator
+- AI Voiceover & Dubbing
+- Recommendation Engine
+- Payment & MoMo Integration
+- Offline Downloads
+
+---
+
+### 📱 **Extras for Engagement**
+- Add a “Daily Drop” section (carousel showing new dramas)
+- Add mock notification component that says:  
+  “🎭 Tonight’s Drop: *When Juju Backfires (Ep 3)*”
+
+---
+
+### ✅ **Deliverables**
+- Fully functional front-end prototype (React + Tailwind)
+- Home Feed, Discover, and Profile pages connected via routing
+- Mock data for 6–8 short drama entries
+- Placeholder thumbnails and videos in `/public/videos`
+- Responsive and mobile-ready
+
+---
+
+### 💬 **App Summary**
+AfriShorts is an AI-powered mobile-first web app bringing 2-minute African micro dramas to your phone. Each story is short, emotional, and culturally rich — made for the modern Ghanaian viewer who loves drama, gossip, and entertainment on the go.
+
