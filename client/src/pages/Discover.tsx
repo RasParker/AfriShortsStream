@@ -30,7 +30,6 @@ export default function Discover() {
               placeholder="Search dramas, genres, creators..."
               data-testid="input-search"
               className="w-full pl-10 pr-4 py-3 bg-card border border-card-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-              disabled
             />
           </div>
         </div>
