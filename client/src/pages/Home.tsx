@@ -76,7 +76,7 @@ export default function Home() {
       )}
 
       {/* Video feed with snap scrolling */}
-      <div className="snap-y snap-mandatory overflow-y-auto h-[calc(100vh-3.5rem)]">
+      <div className="snap-y snap-mandatory overflow-y-auto h-[calc(100vh-3.5rem)] scrollbar-hide">
         {dramas && dramas.length > 0 ? (
           dramas.map((drama) => (
             <VideoCard
