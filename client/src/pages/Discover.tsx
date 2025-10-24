@@ -21,7 +21,7 @@ export default function Discover() {
           <h1 className="text-2xl font-display font-bold text-foreground">
             Discover
           </h1>
-          
+
           {/* Search bar - placeholder */}
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
@@ -45,7 +45,7 @@ export default function Discover() {
                 Trending Now
               </h2>
             </div>
-            
+
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               {trendingDramas.map((drama) => (
                 <div
@@ -59,21 +59,21 @@ export default function Discover() {
                       alt={drama.title}
                       className="w-full h-full object-cover"
                     />
-                    
+
                     {/* Gradient overlay */}
                     <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/90" />
-                    
+
                     {/* Play button */}
                     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                       <div className="w-14 h-14 rounded-full bg-primary/90 flex items-center justify-center">
                         <Play className="w-7 h-7 text-primary-foreground fill-current ml-1" />
                       </div>
                     </div>
-                    
+
                     {/* Content */}
                     <div className="absolute bottom-0 left-0 right-0 p-3 space-y-1">
-                      <Badge 
-                        variant="secondary" 
+                      <Badge
+                        variant="secondary"
                         className="bg-primary/20 text-primary border-primary/30 text-xs"
                       >
                         {drama.genre}
@@ -97,7 +97,7 @@ export default function Discover() {
           <h2 className="text-lg font-semibold text-foreground mb-4">
             Top in Ghana 🇬🇭
           </h2>
-          
+
           <div className="space-y-3">
             {topInGhana.map((drama, index) => (
               <div
@@ -109,7 +109,7 @@ export default function Discover() {
                 <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/20 text-primary font-bold text-sm flex-shrink-0">
                   {index + 1}
                 </div>
-                
+
                 {/* Thumbnail */}
                 <div className="relative w-24 aspect-[9/16] rounded-md overflow-hidden flex-shrink-0">
                   <img
@@ -118,7 +118,7 @@ export default function Discover() {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                
+
                 {/* Details */}
                 <div className="flex-1 min-w-0 space-y-1">
                   <h3 className="font-semibold text-foreground line-clamp-1">
