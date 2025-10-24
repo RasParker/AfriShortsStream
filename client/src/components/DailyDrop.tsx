@@ -24,7 +24,7 @@ export default function DailyDrop({ dramas }: DailyDropProps) {
       {/* Notification banner */}
       <div className="p-4 rounded-xl bg-gradient-to-r from-primary/20 to-destructive/20 border border-primary/30">
         <p className="text-sm font-medium text-foreground">
-          🎭 Tonight's Drop: <span className="font-display italic">{newDramas[0]?.title}</span>
+          Tonight's Drop: <span className="font-display italic">{newDramas[0]?.title}</span>
         </p>
       </div>
 

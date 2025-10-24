@@ -15,7 +15,7 @@ export default function ShareModal({ drama, isOpen, onClose }: ShareModalProps) 
   if (!isOpen) return null;
 
   const shareUrl = `${window.location.origin}/watch/${drama.id}`;
-  const shareText = `Check out "${drama.title}" on AfriShorts! 🎭`;
+  const shareText = `Check out "${drama.title}" on AfriShorts!`;
 
   const handleCopyLink = async () => {
     try {

@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { type Drama, type Genre } from "@shared/schema";
 import GenreFilter from "@/components/GenreFilter";
 import VideoCard from "@/components/VideoCard";
 import DailyDrop from "@/components/DailyDrop";
 import ShareModal from "@/components/ShareModal";
 import BottomNavigation from "@/components/BottomNavigation";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 
 export default function Home() {
   const [selectedGenre, setSelectedGenre] = useState<Genre>("All");
@@ -13,10 +14,30 @@ export default function Home() {
   const [likedDramas, setLikedDramas] = useState<Set<string>>(new Set());
 
   const { data: dramas, isLoading } = useQuery<Drama[]>({
-    queryKey: ["/api/dramas", selectedGenre],
+    queryKey: selectedGenre === "All" 
+      ? ["/api/dramas"]
+      : [`/api/dramas?genre=${selectedGenre}`],
+  });
+
+  const likeMutation = useMutation({
+    mutationFn: async (dramaId: string) => {
+      return apiRequest("POST", "/api/likes", {
+        userId: "default-user",
+        dramaId,
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ 
+        predicate: (query) => {
+          const key = query.queryKey[0];
+          return typeof key === 'string' && key.startsWith('/api/dramas');
+        }
+      });
+    },
   });
 
   const handleLike = (dramaId: string) => {
+    likeMutation.mutate(dramaId);
     setLikedDramas((prev) => {
       const newSet = new Set(prev);
       if (newSet.has(dramaId)) {

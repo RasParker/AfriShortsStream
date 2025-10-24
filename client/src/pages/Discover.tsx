@@ -7,7 +7,7 @@ import BottomNavigation from "@/components/BottomNavigation";
 
 export default function Discover() {
   const { data: dramas, isLoading } = useQuery<Drama[]>({
-    queryKey: ["/api/dramas", "All"],
+    queryKey: ["/api/dramas"],
   });
 
   const trendingDramas = dramas?.filter((d) => d.isTrending) || [];
