@@ -12,7 +12,7 @@ export default function DailyDrop({ dramas }: DailyDropProps) {
   if (newDramas.length === 0) return null;
 
   return (
-    <div className="px-4 py-6 space-y-4">
+    <div className="px-4 py-6 space-y-4 overflow-visible">
       {/* Header with notification */}
       <div className="flex items-center gap-3">
         <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
@@ -30,7 +30,7 @@ export default function DailyDrop({ dramas }: DailyDropProps) {
 
       {/* Horizontal scrollable carousel */}
       <div className="overflow-x-auto overflow-y-visible scrollbar-hide -mx-4 px-4">
-        <div className="flex gap-4 snap-x snap-mandatory py-2">
+        <div className="flex gap-4 snap-x snap-mandatory py-4">
           {newDramas.map((drama) => (
             <div
               key={drama.id}
