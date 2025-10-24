@@ -79,13 +79,14 @@ export default function Home() {
       <div className="snap-y snap-mandatory overflow-y-auto h-[calc(100vh-7.5rem)] scrollbar-hide">
         {dramas && dramas.length > 0 ? (
           dramas.map((drama) => (
-            <VideoCard
-              key={drama.id}
-              drama={drama}
-              isLiked={likedDramas.has(drama.id)}
-              onLike={() => handleLike(drama.id)}
-              onShare={() => setShareModalDrama(drama)}
-            />
+            <div key={drama.id} className="h-[calc(100vh-7.5rem)]">
+              <VideoCard
+                drama={drama}
+                isLiked={likedDramas.has(drama.id)}
+                onLike={() => handleLike(drama.id)}
+                onShare={() => setShareModalDrama(drama)}
+              />
+            </div>
           ))
         ) : (
           <div className="h-screen flex items-center justify-center px-4">

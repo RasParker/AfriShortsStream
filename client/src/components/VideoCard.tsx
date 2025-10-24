@@ -15,7 +15,7 @@ export default function VideoCard({ drama, onLike, onShare, isLiked }: VideoCard
   const [isMuted, setIsMuted] = useState(true);
 
   return (
-    <div className="relative h-screen w-full snap-start snap-always bg-black">
+    <div className="relative h-full w-full snap-start snap-always bg-black">
       {/* Video Thumbnail - in a real app, this would be a video element */}
       <div className="absolute inset-0">
         <img
