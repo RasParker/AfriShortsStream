@@ -30,7 +30,7 @@ export default function VideoCard({ drama, onLike, onShare, isLiked }: VideoCard
       </div>
 
       {/* Video metadata - bottom left */}
-      <div className="absolute bottom-16 left-0 right-20 px-4 space-y-3">
+      <div className="absolute bottom-20 left-0 right-20 px-4 space-y-3">
         <div className="flex items-center gap-2">
           <Badge 
             variant="secondary" 
@@ -64,7 +64,7 @@ export default function VideoCard({ drama, onLike, onShare, isLiked }: VideoCard
       </div>
 
       {/* Engagement buttons - right side */}
-      <div className="absolute right-3 bottom-20 flex flex-col items-center gap-6">
+      <div className="absolute right-3 bottom-24 flex flex-col items-center gap-6">
         {/* Like button */}
         <button
           onClick={onLike}
