@@ -14,20 +14,109 @@ export default function Profile() {
     queryKey: ["/api/liked-dramas"],
   });
 
+  // Mock Watch History data
+  const mockWatchHistory = [
+    {
+      id: "wh-1",
+      title: "When Love Finds You",
+      thumbnail: "/api/thumbnails/love",
+      genre: "Love",
+      progress: 100,
+      completed: true,
+      watchedAt: new Date(Date.now() - 5 * 60 * 60 * 1000), // 5 hours ago
+    },
+    {
+      id: "wh-2",
+      title: "Market Mishap",
+      thumbnail: "/api/thumbnails/comedy",
+      genre: "Comedy",
+      progress: 75,
+      completed: false,
+      watchedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000), // 1 day ago
+    },
+    {
+      id: "wh-3",
+      title: "The Hustle Chronicles",
+      thumbnail: "/api/thumbnails/hustle",
+      genre: "Hustle",
+      progress: 100,
+      completed: true,
+      watchedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000), // 2 days ago
+    },
+    {
+      id: "wh-4",
+      title: "When Juju Backfires",
+      thumbnail: "/api/thumbnails/spiritual",
+      genre: "Spiritual",
+      progress: 33,
+      completed: false,
+      watchedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), // 3 days ago
+    },
+    {
+      id: "wh-5",
+      title: "Village Secrets",
+      thumbnail: "/api/thumbnails/village",
+      genre: "Village",
+      progress: 100,
+      completed: true,
+      watchedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000), // 5 days ago
+    },
+  ];
+
+  // Mock Liked Dramas data
+  const mockLikedDramas = [
+    {
+      id: "liked-1",
+      title: "When Love Finds You",
+      thumbnail: "/api/thumbnails/love",
+      genre: "Love",
+    },
+    {
+      id: "liked-2",
+      title: "Market Mishap",
+      thumbnail: "/api/thumbnails/comedy",
+      genre: "Comedy",
+    },
+    {
+      id: "liked-3",
+      title: "The Prayer Warrior",
+      thumbnail: "/api/thumbnails/spiritual2",
+      genre: "Spiritual",
+    },
+    {
+      id: "liked-4",
+      title: "Campus Confessions",
+      thumbnail: "/api/thumbnails/campus",
+      genre: "Campus",
+    },
+    {
+      id: "liked-5",
+      title: "First Date Disaster",
+      thumbnail: "/api/thumbnails/romance",
+      genre: "Love",
+    },
+    {
+      id: "liked-6",
+      title: "Village Secrets",
+      thumbnail: "/api/thumbnails/village",
+      genre: "Village",
+    },
+  ];
+
   const stats = [
     {
       label: "Total Watched",
-      value: watchHistory?.length || 0,
+      value: mockWatchHistory.length,
       icon: Clock,
     },
     {
       label: "Likes Given",
-      value: likedDramas?.length || 0,
+      value: mockLikedDramas.length,
       icon: Heart,
     },
     {
       label: "Completed",
-      value: watchHistory?.filter((w) => w.completed).length || 0,
+      value: mockWatchHistory.filter((w) => w.completed).length,
       icon: Award,
     },
   ];
@@ -92,59 +181,57 @@ export default function Profile() {
             Watch History
           </h2>
           
-          {watchHistory && watchHistory.length > 0 ? (
-            <div className="space-y-3">
-              {watchHistory.map((item) => (
-                <div
-                  key={item.id}
-                  className="flex gap-3 p-3 rounded-lg bg-card hover-elevate active-elevate-2 cursor-pointer"
-                  data-testid={`history-${item.id}`}
-                >
-                  {/* Thumbnail */}
-                  <div className="relative w-24 aspect-[9/16] rounded-md overflow-hidden flex-shrink-0">
-                    <div className="w-full h-full bg-muted" />
-                    
-                    {/* Progress bar */}
-                    <div className="absolute bottom-0 left-0 right-0 h-1 bg-black/50">
-                      <div
-                        className="h-full bg-primary"
-                        style={{ width: `${item.progress}%` }}
-                      />
-                    </div>
-                  </div>
+          <div className="space-y-3">
+            {mockWatchHistory.map((item) => (
+              <div
+                key={item.id}
+                className="flex gap-3 p-3 rounded-lg bg-card hover-elevate active-elevate-2 cursor-pointer"
+                data-testid={`history-${item.id}`}
+              >
+                {/* Thumbnail */}
+                <div className="relative w-24 aspect-[9/16] rounded-md overflow-hidden flex-shrink-0">
+                  <img
+                    src={item.thumbnail}
+                    alt={item.title}
+                    className="w-full h-full object-cover"
+                  />
                   
-                  {/* Details */}
-                  <div className="flex-1 min-w-0 space-y-1">
-                    <h3 className="font-semibold text-foreground line-clamp-1">
-                      Drama Title
-                    </h3>
-                    <p className="text-xs text-muted-foreground">
-                      Watched {formatTimeAgo(new Date(item.watchedAt!))}
-                    </p>
-                    <div className="flex items-center gap-2">
-                      {item.completed && (
-                        <Badge variant="secondary" className="text-xs bg-primary/20 text-primary">
-                          Completed
-                        </Badge>
-                      )}
-                      {!item.completed && item.progress > 0 && (
-                        <Badge variant="secondary" className="text-xs">
-                          {item.progress}% watched
-                        </Badge>
-                      )}
-                    </div>
+                  {/* Progress bar */}
+                  <div className="absolute bottom-0 left-0 right-0 h-1 bg-black/50">
+                    <div
+                      className="h-full bg-primary"
+                      style={{ width: `${item.progress}%` }}
+                    />
                   </div>
                 </div>
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-12 space-y-2">
-              <Clock className="w-12 h-12 mx-auto text-muted-foreground opacity-50" />
-              <p className="text-sm text-muted-foreground">
-                No watch history yet
-              </p>
-            </div>
-          )}
+                
+                {/* Details */}
+                <div className="flex-1 min-w-0 space-y-1">
+                  <h3 className="font-semibold text-foreground line-clamp-1">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    Watched {formatTimeAgo(item.watchedAt)}
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <Badge variant="secondary" className="text-xs bg-primary/20 text-primary border-primary/30">
+                      {item.genre}
+                    </Badge>
+                    {item.completed && (
+                      <Badge variant="secondary" className="text-xs bg-primary/20 text-primary">
+                        Completed
+                      </Badge>
+                    )}
+                    {!item.completed && item.progress > 0 && (
+                      <Badge variant="secondary" className="text-xs">
+                        {item.progress}% watched
+                      </Badge>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* Liked Dramas */}
@@ -153,31 +240,32 @@ export default function Profile() {
             My Likes
           </h2>
           
-          {likedDramas && likedDramas.length > 0 ? (
-            <div className="grid grid-cols-3 gap-2">
-              {likedDramas.map((drama) => (
-                <div
-                  key={drama.id}
-                  className="relative aspect-[9/16] rounded-md overflow-hidden cursor-pointer transition-transform hover:scale-105"
-                  data-testid={`liked-${drama.id}`}
-                >
-                  <img
-                    src={drama.thumbnail}
-                    alt={drama.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/60" />
+          <div className="grid grid-cols-3 gap-2">
+            {mockLikedDramas.map((drama) => (
+              <div
+                key={drama.id}
+                className="relative aspect-[9/16] rounded-md overflow-hidden cursor-pointer transition-transform hover:scale-105 group"
+                data-testid={`liked-${drama.id}`}
+              >
+                <img
+                  src={drama.thumbnail}
+                  alt={drama.title}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/90" />
+                
+                {/* Title and genre */}
+                <div className="absolute bottom-0 left-0 right-0 p-2 space-y-1">
+                  <h3 className="text-xs font-semibold text-white line-clamp-2">
+                    {drama.title}
+                  </h3>
+                  <Badge variant="secondary" className="text-xs bg-primary/20 text-primary border-primary/30">
+                    {drama.genre}
+                  </Badge>
                 </div>
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-12 space-y-2">
-              <Heart className="w-12 h-12 mx-auto text-muted-foreground opacity-50" />
-              <p className="text-sm text-muted-foreground">
-                No liked dramas yet
-              </p>
-            </div>
-          )}
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* Creator Mode Placeholder */}
